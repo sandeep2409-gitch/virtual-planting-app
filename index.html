@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RootCause Virtual Planting - Visualize Your Impact</title>
+    <meta name="description"
+        content="Plant virtual trees anywhere in the world and visualize your environmental impact with RootCause.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap"
+        rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="landing-page">
+        <div class="landing-content">
+            <div class="landing-logo">
+                <span class="floating-tree">🌳</span>
+                <h1 class="landing-title">RootCause</h1>
+            </div>
+            <p class="landing-tagline">Visualize your environmental impact, one virtual tree at a time.</p>
+            <div class="landing-actions">
+                <button id="start-btn" class="primary-btn landing-btn">Start Your Forest</button>
+                <div class="landing-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">12.5k</span>
+                        <span class="stat-label">Virtual Trees</span>
+                    </div>
+                    <div class="stat-separator"></div>
+                    <div class="stat-item">
+                        <span class="stat-value">184</span>
+                        <span class="stat-label">Countries</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="decorative-blob blob-1"></div>
+        <div class="decorative-blob blob-2"></div>
+        <div class="floating-elements">
+            <span class="float-item item-1">🌿</span>
+            <span class="float-item item-2">🍃</span>
+            <span class="float-item item-3">🌱</span>
+            <span class="float-item item-4">🍀</span>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="ui-overlay">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="icon-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m12 19 3-7 3 7h-6Z" />
+                        <path d="m9 19 3-7 3 7h-6Z" />
+                        <path d="m6 19 3-7 3 7h-6Z" />
+                        <path d="M12 19v3" />
+                    </svg>
+                    <h1>RootCause</h1>
+                </div>
+                <p class="tagline">Virtual Planting Assistant</p>
+            </div>
+        </header>
+
+        <div id="success-notification" class="success-notification glass hidden">
+            <div class="notif-content">
+                <div class="check-icon-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                </div>
+                <p id="success-message"></p>
+            </div>
+        </div>
+
+        <div class="bottom-controls">
+            <div id="user-profile" class="user-profile glass-mini">
+                <!-- User info will be injected here -->
+                <button id="login-trigger-btn" class="secondary-btn">Login</button>
+            </div>
+
+            <section class="search-panel glass">
+                <div class="search-input-group">
+                    <input type="text" id="address-input" placeholder="Search address or location..."
+                        autocomplete="off">
+                    <button id="search-btn" class="primary-btn">
+                        <span class="btn-text">Search</span>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                        </svg>
+                    </button>
+                </div>
+                <div id="geocoding-status" class="status-msg"></div>
+            </section>
+
+            <section id="plant-panel" class="plant-panel glass hidden">
+                <div class="plant-content">
+                    <h3>Select a Tree</h3>
+                    <div class="tree-grid">
+                        <button class="tree-option active" data-type="White Oak" data-icon="oak">
+                            <div class="tree-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 19V5M12 5l-7 7M12 5l7 7" />
+                                </svg></div>
+                            <span class="tree-name">White Oak</span>
+                        </button>
+                        <button class="tree-option" data-type="Evergreen" data-icon="evergreen">
+                            <div class="tree-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 3L5 12h14L12 3zM12 12l-7 7h14l-7-7zM12 19v2" />
+                                </svg></div>
+                            <span class="tree-name">Evergreen</span>
+                        </button>
+                        <button class="tree-option" data-type="Cherry Blossom" data-icon="cherry">
+                            <div class="tree-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="3" />
+                                    <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
+                                </svg></div>
+                            <span class="tree-name">Cherry Blossom</span>
+                        </button>
+                        <button class="tree-option" data-type="Palm Tree" data-icon="palm">
+                            <div class="tree-icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M12 22V12M12 12c0-3 2-5 5-5M12 12c0-3-2-5-5-5M12 12c2-1 4-3 4-6M12 12c-2-1-4-3-4-6" />
+                                </svg></div>
+                            <span class="tree-name">Palm Tree</span>
+                        </button>
+                    </div>
+                    <button id="plant-btn" class="plant-btn-action">
+                        Plant Tree Here
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- History Panel -->
+    <div id="history-panel" class="history-panel glass">
+        <button id="toggle-history" class="toggle-history-btn">
+            History
+        </button>
+        <div class="history-content">
+            <h3>Planted Trees</h3>
+            <ul id="history-list">
+                <!-- History items will be inserted here -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="auth-modal modal-hidden">
+        <div class="auth-content glass">
+            <button id="close-auth" class="close-btn">&times;</button>
+            <div class="auth-header">
+                <h2>Welcome to RootCause</h2>
+                <p>Join the movement to green our planet.</p>
+            </div>
+            <form id="auth-form">
+                <div class="input-group">
+                    <label for="username">Your Name</label>
+                    <input type="text" id="username" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email (Optional)</label>
+                    <input type="email" id="email" placeholder="email@example.com">
+                </div>
+                <button type="submit" class="auth-submit-btn">Start Planting</button>
+            </form>
+            <div class="auth-separator">
+                <span>or</span>
+            </div>
+            <p class="auth-footer">By joining, you agree to our community guidelines.</p>
+        </div>
+    </div>
+
+    <!-- User Dashboard Modal -->
+    <div id="dashboard-modal" class="auth-modal modal-hidden">
+        <div class="dashboard-content glass-dark">
+            <button id="close-dashboard" class="close-btn">&times;</button>
+
+            <div class="dashboard-grid">
+                <aside class="dashboard-sidebar">
+                    <div class="user-large-avatar" id="dash-user-avatar">?</div>
+                    <h2 id="dash-user-name">Guest Planter</h2>
+                    <p id="dash-user-email" class="text-muted"></p>
+
+                    <div class="dashboard-stats-grid">
+                        <div class="dash-stat">
+                            <span class="dash-stat-val" id="user-tree-count">0</span>
+                            <span class="dash-stat-label">Trees</span>
+                        </div>
+                        <div class="dash-stat">
+                            <span class="dash-stat-val">12</span>
+                            <span class="dash-stat-label">CO2 Saved</span>
+                        </div>
+                    </div>
+
+                    <button id="logout-btn-dash" class="secondary-btn logout-dash-btn">Sign Out</button>
+                </aside>
+
+                <main class="dashboard-main">
+                    <div class="dash-header">
+                        <h3>My Virtual Forest</h3>
+                        <div class="dash-tabs">
+                            <button class="dash-tab active" data-tab="list">List View</button>
+                            <button class="dash-tab" data-tab="gallery">Gallery</button>
+                        </div>
+                    </div>
+
+                    <div id="user-plantings-list" class="user-plantings-container">
+                        <!-- User trees will be injected here -->
+                        <div class="empty-state">
+                            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M12 19V5M12 5l-7 7M12 5l7 7" />
+                            </svg>
+                            <p>You haven't planted any trees yet.</p>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- App Logic -->
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>
